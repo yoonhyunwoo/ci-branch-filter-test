@@ -1,13 +1,12 @@
-name: t
+name: job-if
 on:
   pull_request:
-    branches: [main]
     types: [opened]
   pull_request_review:
-    branches: [main]
     types: [submitted]
 jobs:
   j:
-    runs-on: ubuntu-latest
+    if: github.event.pull_request.base.ref == 'main'
+    runs-on: [self-hosted, no-such-runner]
     steps:
       - run: echo "event=${{ github.event_name }} base=${{ github.event.pull_request.base.ref }}"
