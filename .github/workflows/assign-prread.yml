@@ -1,0 +1,16 @@
+name: assign-prread
+on:
+  pull_request:
+    types: [opened]
+permissions:
+  pull-requests: read
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          code=$(curl -s -o out.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "${{ github.event.pull_request.issue_url }}/assignees" -d '{"assignees":["yoonhyunwoo"]}')
+          echo "http=$code"; head -c 300 out.json; echo
+          [ "$code" = 201 ]
