@@ -1,4 +1,4 @@
-name: t
+name: on-branches
 on:
   pull_request:
     branches: [main]
